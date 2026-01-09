@@ -1,0 +1,110 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f9f7f7;
+}
+.primary {
+  display: flex;
+  flex-direction: column;
+  margin: 20px 300px;
+  padding: 50px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+}
+span {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 50px;
+  color: #555555;
+  font-weight: bold;
+  font-size: 1.1 rem;
+}
+.answerB,
+.answerA,
+.answerD {
+  margin: 15px 0 0 0;
+  background-color: #f8f9fa;
+  border-radius: 16px;
+  border-left: 4px solid #213448;
+  box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px,
+    rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+}
+.answerE {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+h1 {
+  text-align: center;
+  margin: 30px;
+  color: #213448;
+}
+h3 {
+  padding-bottom: 10px;
+  font-size: 1.5em;
+  color: #213448;
+}
+input {
+  padding: 12px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1em;
+  transition: all 0.3s;
+}
+button {
+  padding: 14px;
+  background: #213448;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  margin-top: 10px;
+}
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(33, 52, 72, 0.4);
+  background: #2a4258;
+}
+img {
+  width: 50px;
+  height: 50px;
+  margin-bottom: -10px;
+  margin-right: 10px;
+}
+.subnet-table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.subnet-table thead {
+  background: #213448;
+  color: white;
+}
+.subnet-table th {
+  padding: 12px 10px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.95em;
+}
+.subnet-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #e0e0e0;
+  font-family: "Courier New", monospace;
+  color: #333;
+  font-size: 0.9em;
+}
+.subnet-table tbody tr:last-child td {
+  border-bottom: none;
+}

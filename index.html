@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SUBNET CALCULATOR</title>
+    <link rel="stylesheet" href="index.css" />
+    <link rel="icon" type="image" href="/ip-adress.png" />
+  </head>
+  <body>
+    <h1><img src="./ip-adress.png" alt="IP icon" />SUBENT CALCULATOR</h1>
+
+    <div class="requestA primary">
+      <h3>A) Network ID & Broadcast ID</h3>
+      <hr />
+      <br />
+      <label for="address">Adresa IP:</label>
+      <input
+        type="text"
+        name="address"
+        id="address"
+        placeholder="192.168.1.130"
+        required
+      /><br />
+      <label for="smA">Subnet Mask:</label>
+      <input
+        type="text"
+        name="smA"
+        id="smA"
+        placeholder="255.255.255.0 ose /24"
+        required
+      /><br />
+      <button onclick="calculateA()">Llogarit Network & Broadcast</button>
+      <div class="answerA" hidden>
+        <span>
+          <p>Network ID:</p>
+          <p class="ansAo">Rezultati</p>
+        </span>
+        <hr style="margin: 0 50px" />
+        <span>
+          <p>Broadcast ID:</p>
+          <p class="ansAt">Rezultati</p>
+        </span>
+      </div>
+    </div>
+
+    <div class="requestB primary">
+      <h3>B) Range i Host-eve</h3>
+      <hr />
+      <br />
+      <label for="netB">Network ID:</label>
+      <input
+        type="text"
+        name="netB"
+        id="netB"
+        placeholder="192.168.1.0/24"
+        required
+      /><br />
+
+      <button onclick="calculateB()">Llogarit Range të Host-eve</button>
+      <div class="answerB" hidden>
+        <span>
+          <p>IP e parë:</p>
+          <p class="ansBo">Rezultati</p>
+        </span>
+        <hr style="margin: 0 50px" />
+        <span>
+          <p>IP e fundit:</p>
+          <p class="ansBt">Rezultati</p>
+        </span>
+        <hr style="margin: 0 50px" />
+        <span
+          ><p>Numri i Host-eve:</p>
+          <p class="ansBth">Rezultati</p></span
+        >
+      </div>
+    </div>
+
+    <div class="requestC primary">
+      <h3>C) Subneting</h3>
+      <hr />
+      <br />
+      <label for="netC">Network ID:</label>
+      <input
+        type="text"
+        name="netC"
+        id="netC"
+        placeholder="192.168.1.0/24"
+        required
+      /><br />
+      <label for="subC">Numri i Subnet-eve:</label>
+      <input type="text" name="subC" id="subC" placeholder="4" required /><br />
+      <button onclick="calculateC()">Gjenero Subnet-et</button>
+      <div class="answerC" hidden>
+        <table class="subnet-table">
+          <thead>
+            <tr>
+              <th>Subnet</th>
+              <th>Subnet ID</th>
+              <th>IP e parë</th>
+              <th>IP e fundit</th>
+              <th>Broadcast</th>
+              <th>Hosts</th>
+            </tr>
+          </thead>
+          <tbody id="subnet-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="requestD primary">
+      <h3>D) Subnet Mask Converter</h3>
+      <hr />
+      <br />
+      <label for="maskD">Subnet Mask:</label>
+      <input
+        type="text"
+        name="maskD"
+        id="maskD"
+        placeholder="255.255.255.0 ose /24"
+        required
+      /><br />
+      <button onclick="calculateD()">Konverto Mask-un</button>
+      <div class="answerD" hidden>
+        <span>
+          <p>Decimal:</p>
+          <p class="ansDo">-</p>
+        </span>
+        <hr style="margin: 0 50px" />
+        <span>
+          <p>Binary:</p>
+          <p class="ansDt">-</p>
+        </span>
+        <hr style="margin: 0 50px" />
+        <span>
+          <p>CIDR:</p>
+          <p class="ansDth">-</p>
+        </span>
+        <hr style="margin: 0 50px" />
+        <span>
+          <p>Wildcard:</p>
+          <p class="ansDf">-</p>
+        </span>
+      </div>
+    </div>
+    <div class="requestE primary">
+      <h3>E) VLSM Calculator</h3>
+      <hr />
+      <br />
+      <label for="netE">Network ID:</label>
+      <input
+        type="text"
+        name="netE"
+        id="netE"
+        placeholder="192.168.1.0/24"
+        required
+      /><br />
+      <label for="hostsE"
+        >Numri i Host-eve për çdo subnet (ndaj me presje):</label
+      >
+      <input
+        type="text"
+        name="hostsE"
+        id="hostsE"
+        placeholder="100, 50, 25, 10"
+        required
+      /><br />
+      <button onclick="calculateE()">Gjenero VLSM Subnets</button>
+      <div class="answerE" hidden>
+        <table class="subnet-table">
+          <thead>
+            <tr>
+              <th>Subnet</th>
+              <th>Hosts Kërkuar</th>
+              <th>Subnet ID</th>
+              <th>IP e parë</th>
+              <th>IP e fundit</th>
+              <th>Broadcast</th>
+              <th>Hosts Disponueshëm</th>
+            </tr>
+          </thead>
+          <tbody id="vlsm-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+    <script src="index.js"></script>
+  </body>
+</html>
